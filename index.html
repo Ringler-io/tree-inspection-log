@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tree Inspection Log</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#3f6b3a">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Shown only when this phone has no crew link, or the app has never loaded once -->
+  <div id="gate" class="gate" hidden>
+    <div class="gate-card">
+      <div class="gate-icon" aria-hidden="true">🌳</div>
+      <h2 id="gate-title"></h2>
+      <p id="gate-msg"></p>
+    </div>
+  </div>
+
+  <header class="top" id="header" hidden>
+    <h1>Tree Inspection Log</h1>
+    <div class="badges">
+      <span id="count-badge" class="chip chip-count">0 today</span>
+      <span id="sync-badge" class="chip chip-sync" hidden></span>
+    </div>
+  </header>
+
+  <main id="app" hidden>
+    <section id="view-list" class="view">
+      <ul id="list" class="trees"></ul>
+      <p id="empty" class="empty" hidden>
+        No trees logged today yet.<br>
+        Tap <strong>+ Tree</strong> below to log the first one.
+      </p>
+    </section>
+    <section id="view-map" class="view" hidden>
+      <div id="map"></div>
+      <p id="map-empty" class="map-empty" hidden>No trees with a location logged today.</p>
+    </section>
+  </main>
+
+  <nav class="bar" id="bar" hidden>
+    <button id="tab-list" class="bar-btn active" type="button">List</button>
+    <button id="tab-map" class="bar-btn" type="button">Map</button>
+    <button id="btn-add" class="bar-btn bar-add" type="button">+ Tree</button>
+  </nav>
+
+  <div id="sheet-backdrop" class="backdrop"></div>
+
+  <section id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <form id="tree-form" novalidate>
+      <h2 id="sheet-title">Log a tree</h2>
+
+      <label class="field">Species
+        <input id="f-species" type="text" autocomplete="off" placeholder="e.g. red oak" required>
+      </label>
+
+      <label class="field">Height (feet)
+        <input id="f-height" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 45">
+      </label>
+
+      <fieldset class="field seg-field">
+        <legend>Health</legend>
+        <div class="seg">
+          <label class="seg-opt"><input type="radio" name="health" id="h-good" value="good" checked><span>Good</span></label>
+          <label class="seg-opt"><input type="radio" name="health" id="h-fair" value="fair"><span>Fair</span></label>
+          <label class="seg-opt"><input type="radio" name="health" id="h-poor" value="poor"><span>Poor</span></label>
+        </div>
+      </fieldset>
+
+      <div class="field">Photo
+        <div class="photo-line">
+          <label class="photo-btn" for="f-photo">📷 Take / choose photo</label>
+          <input type="file" id="f-photo" accept="image/*" capture="environment" class="vh">
+        </div>
+        <div id="photo-preview" class="photo-preview" hidden>
+          <img id="photo-img" alt="Tree photo preview">
+        </div>
+      </div>
+
+      <div class="field">GPS location
+        <div class="gps-row">
+          <button type="button" id="btn-gps" class="gps-btn">📍 Pin my location</button>
+          <span id="gps-status" class="gps-status">Not set</span>
+        </div>
+      </div>
+
+      <label class="field">Notes
+        <textarea id="f-notes" placeholder="Anything worth remembering about this tree"></textarea>
+      </label>
+
+      <div class="sheet-actions">
+        <button type="button" id="btn-cancel" class="btn-ghost">Cancel</button>
+        <button type="submit" id="btn-save" class="btn-primary">Save tree</button>
+      </div>
+    </form>
+  </section>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/_ringler/sdk.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

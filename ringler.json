@@ -1,0 +1,17 @@
+{
+  "collections": {
+    "trees": {
+      "read": "crew",
+      "write": "crew",
+      "fields": {
+        "species": "text",
+        "height_ft": "number",
+        "health": "text",
+        "photo": "photo",
+        "location": "geo",
+        "notes": "text"
+      }
+    }
+  },
+  "uploads": true
+}
